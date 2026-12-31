@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-paper: var(--bg-paper);
+  --color-surface: var(--bg-surface);
+  --color-surface-alt: var(--bg-surface-alt);
+  --color-border-soft: var(--border-soft);
+  --color-border-strong: var(--border-strong);
+  --color-ink: var(--text-ink);
+  --color-ink-muted: var(--text-muted);
+  --color-ink-subtle: var(--text-subtle);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-soft: var(--brand-soft);
+  --color-amber: var(--accent-amber);
+  --color-amber-soft: var(--accent-amber-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --font-sans: "IBM Plex Sans Arabic", "Tajawal", "Cairo", "Noto Sans Arabic", "Segoe UI", "Roboto", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --bg-paper: #F7F5EF;
+  --bg-surface: #FFFFFF;
+  --bg-surface-alt: #F0EDE5;
+  --border-soft: #E5E0D5;
+  --border-strong: #CFC7B8;
+  --text-ink: #162229;
+  --text-muted: #53616A;
+  --text-subtle: #78848C;
+  --brand: #0F6B5B;
+  --brand-hover: #0B5548;
+  --brand-soft: #E4F2EF;
+  --accent-amber: #BC7418;
+  --accent-amber-soft: #FDF2DF;
+  --danger: #C23A3A;
+  --danger-soft: #FCECEC;
+  --success: #167956;
+  --success-soft: #E6F4EE;
+  --info: #25638F;
+  --info-soft: #E8F1F8;
+  --shadow-card: 0 1px 2px rgba(22, 34, 41, 0.04), 0 4px 14px rgba(22, 34, 41, 0.03);
+  --shadow-elevated: 0 8px 30px rgba(22, 34, 41, 0.10);
+  color-scheme: light;
+}
+
+.dark {
+  --bg-paper: #0E1417;
+  --bg-surface: #161F24;
+  --bg-surface-alt: #1E2930;
+  --border-soft: #27343C;
+  --border-strong: #364752;
+  --text-ink: #EDF2F4;
+  --text-muted: #A1B0B8;
+  --text-subtle: #74858F;
+  --brand: #2BB59B;
+  --brand-hover: #3BC8AD;
+  --brand-soft: #13312C;
+  --accent-amber: #E5A143;
+  --accent-amber-soft: #2F2312;
+  --danger: #EF6B6B;
+  --danger-soft: #361A1C;
+  --success: #3AC28C;
+  --success-soft: #142E24;
+  --info: #62A7DA;
+  --info-soft: #162836;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.25), 0 6px 18px rgba(0, 0, 0, 0.18);
+  --shadow-elevated: 0 12px 34px rgba(0, 0, 0, 0.45);
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-paper);
+    color: var(--text-ink);
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--bg-paper);
+    color: var(--text-ink);
+    overflow-x: hidden;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.card-elevated {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-card);
+}
+
+.safe-bottom {
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), 0.5rem);
+}
+
+.safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* تحريكات هادئة وسريعة مناسبة لتطبيق عملي */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 220ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.animate-modal-in {
+  animation: modalIn 220ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}

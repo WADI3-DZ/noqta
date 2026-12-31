@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="112" fill="#0F6B5B"/>
+  <!-- خطوط دفتر خفيفة -->
+  <rect x="112" y="104" width="288" height="304" rx="44" fill="#F8F6F1"/>
+  <rect x="158" y="176" width="160" height="22" rx="11" fill="#0F6B5B" fill-opacity="0.18"/>
+  <rect x="158" y="226" width="196" height="22" rx="11" fill="#0F6B5B" fill-opacity="0.18"/>
+  <rect x="158" y="276" width="128" height="22" rx="11" fill="#0F6B5B" fill-opacity="0.18"/>
+  <!-- خط هامش جانبي (من اليمين للدفتر العربي) -->
+  <rect x="348" y="128" width="10" height="256" rx="5" fill="#0F6B5B" fill-opacity="0.14"/>
+  <!-- علامة النقطة المميزة (حبر كهرماني دافئ) -->
+  <circle cx="298" cy="316" r="52" fill="#C27A1E"/>
+  <circle cx="282" cy="300" r="14" fill="#FDF3E3" fill-opacity="0.45"/>
+</svg>
