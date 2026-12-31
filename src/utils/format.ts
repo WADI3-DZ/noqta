@@ -42,6 +42,18 @@ export function formatAlgerianDate(dateInput: Date | string, includeWeekday = tr
   return `${weekday} ${day} ${month} ${year}`
 }
 
+/** تنسيق تاريخ بصيغة YYYY-MM-DD بالطريقة الجزائرية دون انزياح المنطقة الزمنية */
+export function formatDateKeyAlgerian(dateKey: string): string {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateKey.trim())
+  if (!match) return dateKey.trim()
+  const year = Number(match[1])
+  const monthIdx = Number(match[2]) - 1
+  const day = Number(match[3])
+  const month = ALGERIAN_MONTHS[monthIdx]
+  if (!month || day < 1 || day > 31) return dateKey.trim()
+  return `${day} ${month} ${year}`
+}
+
 /** صيغة تاريخ YYYY-MM-DD للتخزين الآمن */
 export function toDateKey(date: Date = new Date()): string {
   const y = date.getFullYear()

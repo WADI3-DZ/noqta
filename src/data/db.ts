@@ -37,6 +37,21 @@ export class NoqtaDatabase extends Dexie {
       grades: 'id, columnId, studentId, classId, term, isDemo, deletedAt, [columnId+studentId]',
       backupLogs: 'id, exportedAt',
     })
+
+    this.version(2)
+      .stores({
+        students:
+          'id, classId, lastName, gender, registrationNumber, isDemo, deletedAt, updatedAt, [classId+deletedAt]',
+      })
+      .upgrade(async (tx) => {
+        await tx
+          .table('students')
+          .toCollection()
+          .modify((student: Partial<Student>) => {
+            if (typeof student.birthDate !== 'string') student.birthDate = ''
+            if (typeof student.registrationNumber !== 'string') student.registrationNumber = ''
+          })
+      })
   }
 }
 

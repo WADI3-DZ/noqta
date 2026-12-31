@@ -90,6 +90,16 @@ const FEMALE_FIRST_NAMES = [
   'رحمة', 'صفاء', 'إيمان', 'نسرين',
 ] as const
 
+const LEVEL_BIRTH_YEAR: Record<string, number> = {
+  '1 متوسط': 2015,
+  '2 متوسط': 2014,
+  '3 متوسط': 2013,
+  '4 متوسط': 2012,
+  '1 ثانوي': 2011,
+  '2 ثانوي': 2010,
+  '3 ثانوي': 2009,
+}
+
 export function buildDemoDataset(academicYear: string = DEFAULT_ACADEMIC_YEAR): {
   classes: ClassGroup[]
   students: Student[]
@@ -123,6 +133,8 @@ export function buildDemoDataset(academicYear: string = DEFAULT_ACADEMIC_YEAR): 
       isDemo: true,
     })
 
+    const baseBirthYear = LEVEL_BIRTH_YEAR[spec.level] ?? 2012
+
     for (let i = 0; i < spec.studentCount; i++) {
       const gender: Gender = globalIndex % 2 === 0 ? 'female' : 'male'
       const lastName = ALGERIAN_LAST_NAMES[(globalIndex * 7 + i * 3) % ALGERIAN_LAST_NAMES.length]
@@ -130,6 +142,14 @@ export function buildDemoDataset(academicYear: string = DEFAULT_ACADEMIC_YEAR): 
         gender === 'male'
           ? MALE_FIRST_NAMES[maleIdx++ % MALE_FIRST_NAMES.length]
           : FEMALE_FIRST_NAMES[femaleIdx++ % FEMALE_FIRST_NAMES.length]
+
+      // نترك بعض الخانات فارغة عمداً لتوضيح أنها اختيارية
+      const leaveBirthDateEmpty = globalIndex % 13 === 0
+      const leaveRegEmpty = globalIndex % 17 === 0
+      const month = String(((globalIndex * 5 + i) % 12) + 1).padStart(2, '0')
+      const day = String(((globalIndex * 3 + i * 2) % 28) + 1).padStart(2, '0')
+      const birthDate = leaveBirthDateEmpty ? '' : `${baseBirthYear}-${month}-${day}`
+      const registrationNumber = leaveRegEmpty ? '' : `26-${String(1001 + globalIndex)}`
 
       students.push({
         id: createId(),
@@ -142,6 +162,8 @@ export function buildDemoDataset(academicYear: string = DEFAULT_ACADEMIC_YEAR): 
         lastName,
         firstName,
         gender,
+        birthDate,
+        registrationNumber,
         note: '',
         sortOrder: i + 1,
         isDemo: true,

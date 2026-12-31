@@ -6,7 +6,7 @@ import type {
   GradingConfig,
   Student,
 } from '../../types/domain'
-import { createId, nowIso } from '../../utils/format'
+import { createId, normalizeDigits, nowIso } from '../../utils/format'
 import type { NoqtaDatabase } from '../db'
 import { buildDemoDataset } from '../seed/demoData'
 import type {
@@ -341,6 +341,8 @@ export function createDexieRepositories(database: NoqtaDatabase): DataRepositori
         lastName: input.lastName.trim(),
         firstName: input.firstName.trim(),
         gender: input.gender,
+        birthDate: normalizeDigits((input.birthDate ?? '').trim()),
+        registrationNumber: normalizeDigits((input.registrationNumber ?? '').trim()),
         note: (input.note ?? '').trim(),
         sortOrder: input.sortOrder ?? 0,
         isDemo: input.isDemo ?? false,

@@ -13,7 +13,7 @@ import { Button } from '../components/ui/Button'
 import { EmptyState } from '../components/ui/Feedback'
 import { Modal } from '../components/ui/Modal'
 import type { ClassGroup, ClassSummary, EducationStage, Student } from '../types/domain'
-import { getClassSubtitle } from '../utils/format'
+import { formatDateKeyAlgerian, getClassSubtitle } from '../utils/format'
 
 interface ClassesPageProps {
   summaries: ClassSummary[]
@@ -315,6 +315,18 @@ export function ClassesPage({
                     <div className="text-sm font-bold text-ink truncate">
                       {st.lastName} {st.firstName}
                     </div>
+                    {(st.registrationNumber || st.birthDate) && (
+                      <div className="text-[11px] text-ink-muted mt-0.5 tabular-nums flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                        {st.registrationNumber && (
+                          <span className="font-semibold text-ink-subtle">
+                            ر.ت: {st.registrationNumber}
+                          </span>
+                        )}
+                        {st.birthDate && (
+                          <span>مواليد: {formatDateKeyAlgerian(st.birthDate)}</span>
+                        )}
+                      </div>
+                    )}
                   </div>
                 </div>
                 <span

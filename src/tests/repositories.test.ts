@@ -98,11 +98,21 @@ describe('طبقة البيانات المحلية (Dexie Repositories)', () => 
       firstName: 'نور',
       gender: 'female',
     })
+    const withOptional = await repos.students.create({
+      classId: realClass.id,
+      lastName: 'عماري',
+      firstName: 'نور',
+      gender: 'female',
+      birthDate: '٢٠١٢-٠٤-١٤',
+      registrationNumber: '٢٦-٢٠٥٠',
+    })
+    expect(withOptional.birthDate).toBe('2012-04-14')
+    expect(withOptional.registrationNumber).toBe('26-2050')
 
     const loaded = await repos.demo.loadDemoData()
     expect(loaded).toEqual({ classes: 5, students: 77 })
     expect(await repos.classes.countActive()).toBe(6)
-    expect(await repos.students.countActive()).toBe(78)
+    expect(await repos.students.countActive()).toBe(79)
 
     // تحميل مرتين لا يضاعف البيانات
     const loadedAgain = await repos.demo.loadDemoData()
@@ -111,11 +121,12 @@ describe('طبقة البيانات المحلية (Dexie Repositories)', () => 
     const deleted = await repos.demo.deleteDemoData()
     expect(deleted).toEqual({ deletedClasses: 5, deletedStudents: 77 })
 
-    // القسم والتلميذة الحقيقيان محفوظان
+    // القسم والتلميذتان الحقيقيتان محفوظتان مع تمييزهما برقم التسجيل وتاريخ الميلاد
     expect(await repos.classes.countActive()).toBe(1)
-    expect(await repos.students.countActive()).toBe(1)
+    expect(await repos.students.countActive()).toBe(2)
     const remainingStudents = await repos.students.listByClass(realClass.id)
-    expect(remainingStudents[0].firstName).toBe('نور')
+    expect(remainingStudents.some((s) => s.birthDate === '' && s.registrationNumber === '')).toBe(true)
+    expect(remainingStudents.some((s) => s.registrationNumber === '26-2050')).toBe(true)
   })
 
   it('تمسح جميع البيانات عند طلب الحذف النهائي', async () => {
@@ -125,5 +136,49 @@ describe('طبقة البيانات المحلية (Dexie Repositories)', () => 
     expect(await repos.students.countActive()).toBe(0)
     const freshSettings = await repos.settings.get()
     expect(freshSettings.onboardingCompleted).toBe(false)
+  })
+
+  it('ترحّل تلاميذ النسخة 1 إلى النسخة 2 دون فقدان وتضيف حقلي الميلاد والتسجيل فارغين', async () => {
+    const Dexie = (await import('dexie')).default
+    const migDbName = `noqta_mig_${Math.random().toString(36).slice(2)}`
+    const legacyDb = new Dexie(migDbName)
+    legacyDb.version(1).stores({
+      settings: 'id, updatedAt',
+      classes: 'id, academicYear, stage, archived, isDemo, deletedAt, updatedAt',
+      students: 'id, classId, lastName, gender, isDemo, deletedAt, updatedAt, [classId+deletedAt]',
+      attendanceSessions: 'id, classId, date, term, isDemo, deletedAt, [classId+date]',
+      attendanceRecords: 'id, sessionId, studentId, classId, status, isDemo, deletedAt',
+      assessmentColumns: 'id, classId, term, category, isDemo, deletedAt, [classId+term]',
+      gradingConfigs: 'id, classId, deletedAt',
+      grades: 'id, columnId, studentId, classId, term, isDemo, deletedAt, [columnId+studentId]',
+      backupLogs: 'id, exportedAt',
+    })
+    await legacyDb.table('students').put({
+      id: 'old-st-1',
+      createdAt: '2026-12-30T00:00:00.000Z',
+      updatedAt: '2026-12-30T00:00:00.000Z',
+      deletedAt: null,
+      syncStatus: 'local',
+      ownerId: null,
+      classId: 'old-cls-1',
+      lastName: 'بوزيد',
+      firstName: 'أمين',
+      gender: 'male',
+      note: '',
+      sortOrder: 1,
+      isDemo: false,
+    })
+    legacyDb.close()
+
+    const upgradedDb = new NoqtaDatabase(migDbName)
+    try {
+      const migrated = await upgradedDb.students.get('old-st-1')
+      expect(migrated?.lastName).toBe('بوزيد')
+      expect(migrated?.firstName).toBe('أمين')
+      expect(migrated?.birthDate).toBe('')
+      expect(migrated?.registrationNumber).toBe('')
+    } finally {
+      await upgradedDb.delete()
+    }
   })
 })

@@ -38,6 +38,10 @@ export interface CreateStudentInput {
   lastName: string
   firstName: string
   gender: Gender
+  /** اختياري: تاريخ الميلاد بصيغة YYYY-MM-DD */
+  birthDate?: string
+  /** اختياري: رقم التسجيل */
+  registrationNumber?: string
   note?: string
   sortOrder?: number
   isDemo?: boolean

@@ -74,6 +74,10 @@ export interface Student extends SyncMeta {
   lastName: string
   firstName: string
   gender: Gender
+  /** اختياري: تاريخ الميلاد بصيغة YYYY-MM-DD لمنع الخلط بين تشابه الأسماء */
+  birthDate: string
+  /** اختياري: رقم التسجيل لمنع الخلط بين التلاميذ في أقسام متعددة أو في الأرشيف */
+  registrationNumber: string
   note: string
   sortOrder: number
   isDemo: boolean

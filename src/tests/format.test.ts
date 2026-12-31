@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   buildSuggestedClassName,
   formatAlgerianDate,
+  formatDateKeyAlgerian,
   formatScore,
   normalizeDigits,
   truncateDecimals,
@@ -15,6 +16,12 @@ describe('تنسيق التاريخ الجزائري والأرقام', () => {
     expect(formatAlgerianDate(new Date(2027, 5, 1), false)).toBe('1 جوان 2027')
     expect(formatAlgerianDate(new Date(2027, 6, 5), false)).toBe('5 جويلية 2027')
     expect(formatAlgerianDate(new Date(2027, 7, 20), false)).toBe('20 أوت 2027')
+  })
+
+  it('ينسّق تاريخ الميلاد YYYY-MM-DD بالطريقة الجزائرية دون انزياح اليوم', () => {
+    expect(formatDateKeyAlgerian('2012-04-14')).toBe('14 أفريل 2012')
+    expect(formatDateKeyAlgerian('2015-01-01')).toBe('1 جانفي 2015')
+    expect(formatDateKeyAlgerian('2010-08-20')).toBe('20 أوت 2010')
   })
 
   it('يحوّل الأرقام المشرقية إلى قياسية 0-9', () => {

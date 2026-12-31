@@ -22,5 +22,11 @@ describe('بيانات التجربة', () => {
     expect(dataset.classes.some((c) => c.stage === 'high')).toBe(true)
     expect(dataset.students.some((s) => s.gender === 'male')).toBe(true)
     expect(dataset.students.some((s) => s.gender === 'female')).toBe(true)
+
+    // التأكد من وجود خانات تاريخ الميلاد ورقم التسجيل الاختيارية (مملوءة وفارغة)
+    expect(dataset.students.some((s) => /^\d{4}-\d{2}-\d{2}$/.test(s.birthDate))).toBe(true)
+    expect(dataset.students.some((s) => s.birthDate === '')).toBe(true)
+    expect(dataset.students.some((s) => s.registrationNumber.length > 0)).toBe(true)
+    expect(dataset.students.some((s) => s.registrationNumber === '')).toBe(true)
   })
 })
